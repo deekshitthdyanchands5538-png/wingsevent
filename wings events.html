@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wings Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet" />
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background-color: #1f51ff; /* Neon blue */
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* INTRO */
+  .intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #0d47a1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2000;
+    animation: fadeOut 2s ease 4s forwards;
+  }
+
+  .intro h1 {
+    font-size: 38px;
+    letter-spacing: 3px;
+    animation: zoomIn 2s ease;
+  }
+
+  .intro p {
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(13, 71, 161, 0.85);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+  }
+
+  nav ul li {
+    position: relative;
+    margin-left: 20px;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* DROPDOWN */
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: rgba(13, 71, 161, 0.95);
+    padding: 8px 0;
+    border-radius: 8px;
+    min-width: 160px;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: white;
+  }
+
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 50px 20px;
+    text-align: center;
+    background: rgba(13, 71, 161, 0.6);
+    margin: 20px;
+    border-radius: 15px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    background: rgba(13, 71, 161, 0.8);
+    color: white;
+  }
+
+  /* ANIMATIONS */
+  @keyframes zoomIn {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    nav ul {
+      flex-direction: column;
+    }
+    nav ul li {
+      margin: 8px 0;
+    }
+    .intro h1 {
+      font-size: 28px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <h1>Wings Events</h1>
+    <p>Luxury Decorations</p>
+  </div>
+
+  <!-- SOUND -->
+  <audio autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3" />
+  </audio>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Wings Events</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li>
+          <a>Services ▼</a>
+          <div class="dropdown">
+            <a href="#" onclick="selectService('balloon')">Balloon Decorations</a>
+            <a href="#" onclick="selectService('wedding')">Wedding Decorations</a>
+            <a href="#" onclick="selectService('other')">Other Decorations</a>
+          </div>
+        </li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION (NO IMAGE) -->
+  <section>
+    <h2>Welcome to Wings Events</h2>
+    <p>We create beautiful and memorable decorations for your special occasions.</p>
+  </section>
+
+  <!-- SERVICE DISPLAY -->
+  <section id="serviceDisplay" style="display:none; padding:50px 20px; text-align:center; background: rgba(13, 71, 161, 0.6); margin: 20px; border-radius: 15px;">
+    <h2>Our Service</h2>
+    <img id="serviceImage" style="width:90%; max-width: 350px; border-radius: 15px; margin-top: 20px;" alt="Selected Service Image" />
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We specialize in premium balloon and wedding decorations with creative designs.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>WhatsApp: 9886201499</p>
+  </section>
+
+  <footer>
+    © 2026 Wings Events | All Rights Reserved
+  </footer>
+
+  <script>
+    function selectService(service) {
+      let image = document.getElementById("serviceImage");
+      let section = document.getElementById("serviceDisplay");
+
+      if (service === "balloon") {
+        image.src = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80";
+      } else if (service === "wedding") {
+        image.src = "https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?auto=format&fit=crop&w=800&q=80";
+      } else {
+        image.src = "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=800&q=80";
+      }
+
+      section.style.display = "block";
+
+      setTimeout(function () {
+        let message = "Hello Wings Events, I am interested in " + service + " decoration.";
+        window.location.href = "https://wa.me/919886201499?text=" + encodeURIComponent(message);
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
